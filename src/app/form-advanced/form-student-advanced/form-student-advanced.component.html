@@ -1,0 +1,48 @@
+<div class="container">
+  <mat-card>
+    <mat-card-content>
+      <section class="student">
+        <h2>Alumno:</h2>
+        <span class="student__name">Messi Ronaldo</span>
+      </section>
+
+      <form
+        class="register-form"
+        [formGroup]="formGroup"
+        (ngSubmit)="saveData()"
+      >
+        <section class="questions">
+          <mat-slide-toggle formControlName="doYouPayAttentionToClasses">
+            Presta atención a las clases?
+          </mat-slide-toggle>
+
+          <mat-slide-toggle formControlName="doYouSubmitYourAssignmentsOnTime">
+            Presenta sus tareas a tiempo?
+          </mat-slide-toggle>
+          <mat-slide-toggle formControlName="missingClasses">
+            Falta a clases?
+          </mat-slide-toggle>
+        </section>
+
+        <br />
+        <h3>Datos de los padres</h3>
+
+        <app-person-data-advanced
+          title="Datos del padre"
+          controlKey="dataFather"
+        />
+        <!-- <span *ngIf="formGroup.get('dataFather')?.invalid"
+          >Completa los datos del padre</span
+        > -->
+        <br />
+        <app-person-data-advanced
+          title="Datos de la madre"
+          controlKey="dataMother"
+        />
+        <br />
+
+        <button mat-raised-button color="primary">Guardar</button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
